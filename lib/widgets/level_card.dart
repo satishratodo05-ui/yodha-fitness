@@ -21,7 +21,7 @@ class LevelCard extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(AppSpacing.lg),
         decoration: BoxDecoration(
-          color: isSelected ? level.color.withOpacity(0.1) : Colors.white,
+          color: isSelected ? level.color.withOpacity(0.15) : AppColors.surface,
           borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(
             color: isSelected ? level.color : AppColors.divider,

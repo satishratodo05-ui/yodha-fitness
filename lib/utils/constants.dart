@@ -2,23 +2,23 @@ import 'package:flutter/material.dart';
 
 // App Colors
 class AppColors {
-  // 🔥 Vibrant Fitness App Palette
-  static const Color primary = Color(0xFF6C47FF);       // Rich Violet-Purple
-  static const Color primaryLight = Color(0xFF9B80FF);  // Soft Lavender
-  static const Color secondary = Color(0xFFFF6B6B);     // Energetic Coral/Salmon
+  // 🔥 Dark Theme Red and Black Palette
+  static const Color primary = Color(0xFFE50914);       // Premium Red
+  static const Color primaryLight = Color(0xFFFF4B4B);  // Light Red
+  static const Color secondary = Color(0xFFB81D24);     // Deep Red
   static const Color success = Color(0xFF00C896);       // Fresh Mint Green
   static const Color warning = Color(0xFFFFB830);       // Warm Gold
-  static const Color error = Color(0xFFFF4757);         // Vivid Red
+  static const Color error = Color(0xFFE50914);         // Premium Red
 
-  // ✨ Warm Light Background Palette
-  static const Color background = Color(0xFFF5F4FA);   // Warm lavender-white
-  static const Color surface = Color(0xFFFFFFFF);       // Pure white
-  static const Color surfaceVariant = Color(0xFFF0EEFF); // Tinted violet surface
-  static const Color cardBackground = Color(0xFFFFFFFF); // White cards
-  static const Color textPrimary = Color(0xFF1A1040);   // Deep purple-black
-  static const Color textSecondary = Color(0xFF6E6C8A); // Muted purple-gray
-  static const Color textHint = Color(0xFFB0AEC8);      // Soft muted hint
-  static const Color divider = Color(0xFFEAE8F5);       // Purple-tinted divider
+  // ✨ Premium Dark Background Palette
+  static const Color background = Color(0xFF000000);   // Deep Black
+  static const Color surface = Color(0xFF141414);       // Dark gray surface
+  static const Color surfaceVariant = Color(0xFF2B2B2B); // Lighter dark variant
+  static const Color cardBackground = Color(0xFF141414); // Dark cards
+  static const Color textPrimary = Color(0xFFFFFFFF);   // Pure White
+  static const Color textSecondary = Color(0xFFB3B3B3); // Light Gray
+  static const Color textHint = Color(0xFF808080);      // Medium Gray
+  static const Color divider = Color(0xFF333333);       // Dark gray divider
 }
 
 // Text Styles - High Contrast
@@ -74,7 +74,7 @@ class AppTextStyles {
 class AppShadows {
   static List<BoxShadow> soft = [
     BoxShadow(
-      color: const Color(0xFF000000).withValues(alpha: 0.2), // Updated to withValues
+      color: const Color(0xFF000000).withOpacity(0.5), 
       blurRadius: 10,
       offset: const Offset(0, 4),
       spreadRadius: 0,
@@ -83,7 +83,7 @@ class AppShadows {
 
   static List<BoxShadow> medium = [
     BoxShadow(
-      color: const Color(0xFF000000).withValues(alpha: 0.3), // Updated to withValues
+      color: const Color(0xFF000000).withOpacity(0.7), 
       blurRadius: 20,
       offset: const Offset(0, 8),
       spreadRadius: 2,
@@ -92,7 +92,7 @@ class AppShadows {
 
   static List<BoxShadow> premium = [
     BoxShadow(
-      color: AppColors.primary.withValues(alpha: 0.15), // Updated to withValues
+      color: AppColors.primary.withOpacity(0.3), 
       blurRadius: 24,
       offset: const Offset(0, 8),
       spreadRadius: -2,
@@ -164,7 +164,7 @@ extension FitnessLevelExtension on FitnessLevel {
   Color get color {
     switch (this) {
       case FitnessLevel.beginner:
-        return AppColors.success;
+        return AppColors.primaryLight;
       case FitnessLevel.intermediate:
         return AppColors.secondary;
       case FitnessLevel.advanced:
@@ -228,9 +228,9 @@ extension DietTypeExtension on DietType {
       case DietType.vegetarian:
         return AppColors.success;
       case DietType.nonVegetarian:
-        return AppColors.error;
+        return AppColors.primary;
       case DietType.vegan:
-        return AppColors.secondary;
+        return AppColors.primaryLight;
     }
   }
 }

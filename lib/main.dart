@@ -11,6 +11,7 @@ import 'package:yodha_fitness/providers/progress_provider.dart';
 import 'package:yodha_fitness/providers/step_provider.dart';
 import 'package:yodha_fitness/utils/themes.dart';
 import 'package:yodha_fitness/modules/authentication/login_screen.dart';
+import 'package:animate_do/animate_do.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -56,6 +57,8 @@ class YodhaFitnessApp extends StatelessWidget {
         title: 'YODHA FITNESS',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.lightTheme,
+        themeMode: ThemeMode.dark,
         home: const SplashScreen(),
       ),
     );
@@ -107,60 +110,69 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Theme.of(context).primaryColor,
-              Theme.of(context).primaryColor.withOpacity(0.7),
-            ],
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/hero_bg.png'),
+            fit: BoxFit.cover,
+            colorFilter: ColorFilter.mode(Colors.black87, BlendMode.darken),
           ),
+          color: Colors.black,
         ),
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.2),
-                      blurRadius: 20,
-                      offset: const Offset(0, 10),
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  Icons.fitness_center,
-                  size: 80,
-                  color: Color(0xFFFF6B35),
+              FadeInDown(
+                child: Container(
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.5),
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.red.withOpacity(0.5),
+                        blurRadius: 20,
+                        offset: const Offset(0, 10),
+                      ),
+                    ],
+                  ),
+                  child: const Icon(
+                    Icons.fitness_center,
+                    size: 80,
+                    color: Color(0xFFE50914),
+                  ),
                 ),
               ),
               const SizedBox(height: 32),
-              const Text(
-                'YODHA FITNESS',
-                style: TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                  letterSpacing: 2,
+              FadeInUp(
+                delay: const Duration(milliseconds: 300),
+                child: const Text(
+                  'YODHA FITNESS',
+                  style: TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    letterSpacing: 2,
+                  ),
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Transform Your Body, Transform Your Life',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.white70,
+              FadeInUp(
+                delay: const Duration(milliseconds: 500),
+                child: const Text(
+                  'Transform Your Body, Transform Your Life',
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Colors.white70,
+                  ),
                 ),
               ),
               const SizedBox(height: 48),
-              const CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+              FadeIn(
+                delay: const Duration(milliseconds: 800),
+                child: const CircularProgressIndicator(
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFE50914)),
+                ),
               ),
             ],
           ),

@@ -57,13 +57,12 @@ class ProgressChart extends StatelessWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.xl),
-            AspectRatio(
-              aspectRatio: 1.8,
+            Expanded(
               child: LineChart(
                 LineChartData(
                   lineTouchData: LineTouchData(
                     touchTooltipData: LineTouchTooltipData(
-                      tooltipBgColor: AppColors.textPrimary,
+                      tooltipBgColor: AppColors.surface,
                       getTooltipItems: (touchedSpots) {
                         return touchedSpots.map((spot) {
                           return LineTooltipItem(

@@ -160,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen>
       backgroundColor: AppColors.background,
       body: Stack(
         children: [
-          // ── Hero Gradient Background ──
+          // ── Hero Background Image ──
           Positioned(
             top: 0,
             left: 0,
@@ -168,10 +168,10 @@ class _LoginScreenState extends State<LoginScreen>
             height: MediaQuery.of(context).size.height * 0.45,
             child: Container(
               decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFF6C47FF), Color(0xFF9B59D9)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+                image: DecorationImage(
+                  image: AssetImage('assets/images/hero_bg.png'),
+                  fit: BoxFit.cover,
+                  colorFilter: ColorFilter.mode(Colors.black87, BlendMode.darken),
                 ),
                 borderRadius: BorderRadius.only(
                   bottomLeft: Radius.circular(48),
@@ -190,7 +190,7 @@ class _LoginScreenState extends State<LoginScreen>
               height: 180,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.07),
+                color: Colors.white.withOpacity(0.07),
               ),
             ),
           ),
@@ -202,7 +202,7 @@ class _LoginScreenState extends State<LoginScreen>
               height: 80,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.07),
+                color: Colors.white.withOpacity(0.07),
               ),
             ),
           ),
@@ -225,11 +225,11 @@ class _LoginScreenState extends State<LoginScreen>
                         Container(
                           padding: const EdgeInsets.all(22),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: AppColors.background,
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF6C47FF).withValues(alpha: 0.25),
+                                color: const Color(0xFFE50914).withOpacity(0.25),
                                 blurRadius: 32,
                                 offset: const Offset(0, 12),
                               ),
@@ -259,7 +259,7 @@ class _LoginScreenState extends State<LoginScreen>
                           'UNLEASH YOUR POTENTIAL',
                           style: TextStyle(
                             fontFamily: AppTextStyles.fontFamily,
-                            color: Colors.white.withValues(alpha: 0.75),
+                            color: Colors.white.withOpacity(0.75),
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             letterSpacing: 3,
@@ -272,16 +272,16 @@ class _LoginScreenState extends State<LoginScreen>
                         Container(
                           padding: const EdgeInsets.all(32),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: AppColors.surface,
                             borderRadius: BorderRadius.circular(32),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF6C47FF).withValues(alpha: 0.12),
+                                color: const Color(0xFFE50914).withOpacity(0.12),
                                 blurRadius: 48,
                                 offset: const Offset(0, 20),
                               ),
                               BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.04),
+                                color: Colors.black.withOpacity(0.5),
                                 blurRadius: 16,
                                 offset: const Offset(0, 4),
                               ),
@@ -441,16 +441,16 @@ class _LoginScreenState extends State<LoginScreen>
                                         decoration: BoxDecoration(
                                           gradient: const LinearGradient(
                                             colors: [
-                                              Color(0xFF6C47FF),
-                                              Color(0xFF9868FF)
+                                              Color(0xFFE50914),
+                                              Color(0xFFB81D24)
                                             ],
                                           ),
                                           borderRadius:
                                               BorderRadius.circular(100),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: AppColors.primary
-                                                  .withValues(alpha: 0.35),
+                                              color: Color(0xFFE50914)
+                                                  .withOpacity(0.35),
                                               blurRadius: 20,
                                               offset: const Offset(0, 8),
                                             ),

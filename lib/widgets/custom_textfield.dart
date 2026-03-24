@@ -69,7 +69,7 @@ class CustomTextField extends StatelessWidget {
                 : null,
             counterText: '', // Hide character counter
             filled: true,
-            fillColor: enabled ? Colors.white : AppColors.background,
+            fillColor: enabled ? AppColors.surface : AppColors.background,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppRadius.md),
               borderSide: const BorderSide(color: AppColors.divider),

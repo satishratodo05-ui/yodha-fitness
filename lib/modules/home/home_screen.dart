@@ -34,23 +34,25 @@ class _HomeScreenState extends State<HomeScreen> {
     ];
     
     return Scaffold(
+      backgroundColor: AppColors.background,
       extendBody: true,
       body: screens[_currentIndex],
       bottomNavigationBar: Container(
-        margin: const EdgeInsets.only(left: 20, right: 20, bottom: 24),
+        margin: const EdgeInsets.fromLTRB(20, 0, 20, 24),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Colors.black,
           borderRadius: BorderRadius.circular(32),
+          border: Border.all(color: AppColors.primary.withOpacity(0.15), width: 1),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF6C47FF).withAlpha(30),
-              blurRadius: 30,
+              color: AppColors.primary.withOpacity(0.25),
+              blurRadius: 40,
               offset: const Offset(0, 10),
             ),
             BoxShadow(
-              color: Colors.black.withAlpha(10),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
+              color: Colors.black.withOpacity(0.8),
+              blurRadius: 20,
+              offset: const Offset(0, -2),
             ),
           ],
         ),
@@ -58,222 +60,63 @@ class _HomeScreenState extends State<HomeScreen> {
           borderRadius: BorderRadius.circular(32),
           child: NavigationBarTheme(
             data: NavigationBarThemeData(
-              indicatorColor: AppColors.primary.withAlpha(30),
+              indicatorColor: AppColors.primary.withOpacity(0.12),
               labelTextStyle: WidgetStateProperty.resolveWith((states) {
                 if (states.contains(WidgetState.selected)) {
                   return const TextStyle(
                     fontFamily: AppTextStyles.fontFamily,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w900,
                     color: AppColors.primary,
+                    letterSpacing: 0.5,
                   );
                 }
-                return const TextStyle(
+                return TextStyle(
                   fontFamily: AppTextStyles.fontFamily,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.textHint,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textHint.withOpacity(0.6),
                 );
               }),
             ),
             child: NavigationBar(
               selectedIndex: _currentIndex,
               onDestinationSelected: _updateIndex,
-              backgroundColor: Colors.white,
+              backgroundColor: Colors.black,
               surfaceTintColor: Colors.transparent,
               height: 70,
               labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
               destinations: const [
                 NavigationDestination(
-                  icon: Icon(Icons.fitness_center_outlined, color: AppColors.textHint),
-                  selectedIcon: Icon(Icons.fitness_center, color: AppColors.primary),
-                  label: 'Workouts',
+                  icon: Icon(Icons.fitness_center_rounded, color: Color(0xFF404040)),
+                  selectedIcon: Icon(Icons.fitness_center_rounded, color: AppColors.primary, size: 28),
+                  label: 'WORKOUTS',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.restaurant_menu_outlined, color: AppColors.textHint),
-                  selectedIcon: Icon(Icons.restaurant_menu, color: AppColors.primary),
-                  label: 'Nutrition',
+                  icon: Icon(Icons.restaurant_menu_rounded, color: Color(0xFF404040)),
+                  selectedIcon: Icon(Icons.restaurant_menu_rounded, color: AppColors.primary, size: 28),
+                  label: 'EATS',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.show_chart_outlined, color: AppColors.textHint),
-                  selectedIcon: Icon(Icons.show_chart, color: AppColors.primary),
-                  label: 'Progress',
+                  icon: Icon(Icons.show_chart_rounded, color: Color(0xFF404040)),
+                  selectedIcon: Icon(Icons.show_chart_rounded, color: AppColors.primary, size: 28),
+                  label: 'PROGRESS',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.directions_walk_outlined, color: AppColors.textHint),
-                  selectedIcon: Icon(Icons.directions_walk, color: AppColors.primary),
-                  label: 'Steps',
+                  icon: Icon(Icons.directions_walk_rounded, color: Color(0xFF404040)),
+                  selectedIcon: Icon(Icons.directions_walk_rounded, color: AppColors.primary, size: 28),
+                  label: 'STEPS',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.person_outline, color: AppColors.textHint),
-                  selectedIcon: Icon(Icons.person, color: AppColors.primary),
-                  label: 'Profile',
+                  icon: Icon(Icons.person_rounded, color: Color(0xFF404040)),
+                  selectedIcon: Icon(Icons.person_rounded, color: AppColors.primary, size: 28),
+                  label: 'PROFILE',
                 ),
               ],
             ),
           ),
         ),
       ),
-    );
-  }
-}
-
-
-
-// Placeholder for WorkoutDetailScreen (will be created next)
-class WorkoutDetailScreen extends StatelessWidget {
-  final dynamic workout;
-
-  const WorkoutDetailScreen({super.key, required this.workout});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(workout.name, style: AppTextStyles.headline3),
-        backgroundColor: AppColors.background,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Workout Header
-            Row(
-              children: [
-                Icon(Icons.timer_outlined, size: 20, color: AppColors.textSecondary),
-                const SizedBox(width: 8),
-                Text('${workout.duration} min', style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
-                const SizedBox(width: 16),
-                Icon(Icons.fitness_center_outlined, size: 20, color: AppColors.textSecondary),
-                const SizedBox(width: 8),
-                Text('${workout.exercises.length} Exercises', style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            
-            // Exercises List
-            ...workout.exercises.map<Widget>((exercise) => _buildExerciseCard(exercise)).toList(),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildExerciseCard(dynamic exercise) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: AppSpacing.lg),
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (exercise.imageUrl != null)
-            Image.network(
-              exercise.imageUrl!,
-              height: 200,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => Container(
-                height: 200,
-                color: AppColors.surfaceVariant,
-                child: const Icon(Icons.broken_image_outlined, size: 40, color: AppColors.textHint),
-              ),
-              loadingBuilder: (context, child, loadingProgress) {
-                if (loadingProgress == null) return child;
-                return Container(
-                  height: 200,
-                  color: AppColors.surfaceVariant,
-                  child: Center(
-                    child: CircularProgressIndicator(
-                      value: loadingProgress.expectedTotalBytes != null
-                          ? loadingProgress.cumulativeBytesLoaded / loadingProgress.expectedTotalBytes!
-                          : null,
-                    ),
-                  ),
-                );
-              },
-            ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        exercise.name,
-                        style: AppTextStyles.headline3.copyWith(fontSize: 18),
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: AppColors.primary.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        exercise.difficulty ?? 'General',
-                        style: AppTextStyles.caption.copyWith(color: AppColors.primary, fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    _badge(Icons.repeat_rounded, '${exercise.sets} Sets'),
-                    const SizedBox(width: 12),
-                    _badge(Icons.refresh_rounded, '${exercise.reps} Reps'),
-                    const SizedBox(width: 12),
-                    _badge(Icons.timer_outlined, '${exercise.restSeconds}s Rest'),
-                  ],
-                ),
-                if (exercise.instructions != null && exercise.instructions.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  const Divider(),
-                  const SizedBox(height: 8),
-                  Text('Instructions:', style: AppTextStyles.bodyBold.copyWith(fontSize: 14)),
-                  const SizedBox(height: 4),
-                  ...exercise.instructions.map<Widget>((instruction) => Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text('• ', style: AppTextStyles.body),
-                        Expanded(child: Text(instruction, style: AppTextStyles.body.copyWith(fontSize: 14, color: AppColors.textSecondary))),
-                      ],
-                    ),
-                  )).toList(),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _badge(IconData icon, String text) {
-    return Row(
-      children: [
-        Icon(icon, size: 16, color: AppColors.textSecondary),
-        const SizedBox(width: 4),
-        Text(text, style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary)),
-      ],
     );
   }
 }

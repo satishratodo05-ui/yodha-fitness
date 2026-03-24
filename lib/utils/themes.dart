@@ -4,10 +4,10 @@ import 'constants.dart';
 class AppTheme {
   static ThemeData get lightTheme {
     return ThemeData(
-      brightness: Brightness.light,
+      brightness: Brightness.dark,
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(
-        brightness: Brightness.light,
+        brightness: Brightness.dark,
         seedColor: AppColors.primary,
         primary: AppColors.primary,
         secondary: AppColors.secondary,
@@ -160,7 +160,7 @@ class AppTheme {
       // ─── Chip ─────────────────────────────────────
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surfaceVariant,
-        selectedColor: AppColors.primary.withValues(alpha: 0.15),
+        selectedColor: AppColors.primary.withOpacity(0.15),
         labelStyle: TextStyle(
           fontFamily: AppTextStyles.fontFamily,
           fontSize: 13,

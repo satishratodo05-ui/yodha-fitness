@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:yodha_fitness/providers/step_provider.dart';
 import 'package:yodha_fitness/utils/constants.dart';
+import 'package:animate_do/animate_do.dart';
 
 class StepsScreen extends StatefulWidget {
   const StepsScreen({super.key});
@@ -93,321 +94,312 @@ class _StepsScreenState extends State<StepsScreen>
           backgroundColor: AppColors.background,
           body: CustomScrollView(
             physics: const BouncingScrollPhysics(),
-            slivers: [
-              // ── Hero Banner ──
-              SliverToBoxAdapter(
-                child: Container(
-                  padding: const EdgeInsets.only(
-                      left: 28, right: 28, top: 60, bottom: 36),
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [Color(0xFF6C47FF), Color(0xFFFF6B6B)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(36),
-                      bottomRight: Radius.circular(36),
-                    ),
-                  ),
-                  child: Stack(
-                    children: [
-                      // Decorative circles
-                      Positioned(
-                        right: -30,
-                        top: -30,
-                        child: Container(
-                          width: 160,
-                          height: 160,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white.withValues(alpha: 0.07),
-                          ),
-                        ),
-                      ),
-                      Column(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Text(
-                                    'Activity',
-                                    style: TextStyle(
-                                      fontFamily: AppTextStyles.fontFamily,
-                                      color: Colors.white,
-                                      fontSize: 28,
-                                      fontWeight: FontWeight.w900,
-                                      letterSpacing: -0.5,
-                                    ),
-                                  ),
-                                  Text(
-                                    'Dashboard',
-                                    style: TextStyle(
-                                      fontFamily: AppTextStyles.fontFamily,
-                                      color: Colors.white.withValues(alpha: 0.75),
-                                      fontSize: 16,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              GestureDetector(
-                                onTap: () =>
-                                    _showSetGoalDialog(context, provider),
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 14, vertical: 10),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withValues(alpha: 0.2),
-                                    borderRadius: BorderRadius.circular(16),
-                                    border: Border.all(
-                                        color:
-                                            Colors.white.withValues(alpha: 0.3)),
-                                  ),
-                                  child: const Row(
-                                    children: [
-                                      Icon(Icons.flag_rounded,
-                                          color: Colors.white, size: 16),
-                                      SizedBox(width: 6),
-                                      Text(
-                                        'Set Goal',
-                                        style: TextStyle(
-                                          fontFamily: AppTextStyles.fontFamily,
-                                          color: Colors.white,
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-
-                          const SizedBox(height: 32),
-
-                          // ── Circular Progress ──
-                          AnimatedBuilder(
-                            animation: _progressAnim,
-                            builder: (context, child) {
-                              return Stack(
-                                alignment: Alignment.center,
-                                children: [
-                                  // Outer glow ring
-                                  Container(
-                                    width: 220,
-                                    height: 220,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color:
-                                          Colors.white.withValues(alpha: 0.06),
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 190,
-                                    height: 190,
-                                    child: CircularProgressIndicator(
-                                      value:
-                                          progress * _progressAnim.value,
-                                      strokeWidth: 18,
-                                      backgroundColor:
-                                          Colors.white.withValues(alpha: 0.15),
-                                      valueColor:
-                                          const AlwaysStoppedAnimation<Color>(
-                                              Colors.white),
-                                      strokeCap: StrokeCap.round,
-                                    ),
-                                  ),
-                                  Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        '$pct%',
-                                        style: TextStyle(
-                                          fontFamily: AppTextStyles.fontFamily,
-                                          color:
-                                              Colors.white.withValues(alpha: 0.7),
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      Text(
-                                        '$steps',
-                                        style: const TextStyle(
-                                          fontFamily: AppTextStyles.fontFamily,
-                                          color: Colors.white,
-                                          fontSize: 44,
-                                          fontWeight: FontWeight.w900,
-                                          height: 1.1,
-                                        ),
-                                      ),
-                                      Text(
-                                        'of $goal steps',
-                                        style: TextStyle(
-                                          fontFamily: AppTextStyles.fontFamily,
-                                          color:
-                                              Colors.white.withValues(alpha: 0.7),
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              );
-                            },
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              // ── Metric Cards ──
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: _StepMetricCard(
-                          title: 'Calories',
-                          value: provider.caloriesBurned.toStringAsFixed(0),
-                          unit: 'kcal',
-                          icon: Icons.local_fire_department_rounded,
-                          gradientColors: const [
-                            Color(0xFFFF6B6B),
-                            Color(0xFFFF9A9A)
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: _StepMetricCard(
-                          title: 'Distance',
-                          value:
-                              provider.distanceWalkedKm.toStringAsFixed(2),
-                          unit: 'km',
-                          icon: Icons.map_rounded,
-                          gradientColors: const [
-                            Color(0xFF0EA5E9),
-                            Color(0xFF38BDF8)
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              // ── Error banner (web) ──
-              if (provider.error != null)
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                    child: Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: AppColors.error.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                            color: AppColors.error.withValues(alpha: 0.2)),
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(Icons.info_outline,
-                              color: AppColors.error, size: 18),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              provider.error!,
-                              style: const TextStyle(
-                                fontFamily: AppTextStyles.fontFamily,
-                                color: AppColors.error,
-                                fontSize: 13,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-
-              // ── Trends Chart ──
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 4,
-                        height: 20,
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF6C47FF), Color(0xFFFF6B6B)],
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                          ),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      const Text(
-                        'Last 7 Days',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.fontFamily,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-                  child: Container(
-                    height: 220,
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: AppColors.divider, width: 1),
-                      boxShadow: [
-                        BoxShadow(
-                          color:
-                              const Color(0xFF6C47FF).withValues(alpha: 0.06),
-                          blurRadius: 20,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: provider.history.isEmpty
-                        ? const Center(
-                            child: Text(
-                              'No historical data available yet.',
-                              style: TextStyle(
-                                fontFamily: AppTextStyles.fontFamily,
-                                color: AppColors.textHint,
-                              ),
-                            ),
-                          )
-                        : _buildChart(provider),
-                  ),
-                ),
-              ),
-            ],
+            slivers: _buildSlivers(provider, steps, goal, progress, pct),
           ),
         );
       },
     );
+  }
+
+  List<Widget> _buildSlivers(StepProvider provider, int steps, int goal, double progress, String pct) {
+    List<Widget> slivers = [];
+
+    // ── Hero Banner ──
+    slivers.add(
+      SliverToBoxAdapter(
+        child: Container(
+          decoration: const BoxDecoration(
+            color: Colors.black,
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(40),
+              bottomRight: Radius.circular(40),
+            ),
+          ),
+          child: Stack(
+            children: [
+               // Background Image with dark overlay
+              Positioned.fill(
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                    bottomLeft: Radius.circular(40),
+                    bottomRight: Radius.circular(40),
+                  ),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset(
+                        'assets/images/hero_bg.png',
+                        fit: BoxFit.cover,
+                      ),
+                      Container(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Colors.black.withValues(alpha: 0.6),
+                              AppColors.primary.withValues(alpha: 0.8),
+                              Colors.black.withValues(alpha: 0.9),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              
+              // Content
+              Padding(
+                padding: const EdgeInsets.fromLTRB(28, 60, 28, 36),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Progress Circle
+                    Center(
+                      child: SizedBox(
+                        width: 180,
+                        height: 180,
+                        child: AnimatedBuilder(
+                          animation: _progressAnim,
+                          builder: (context, child) {
+                            return Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                // Background Circle
+                                Container(
+                                  width: 180,
+                                  height: 180,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Colors.white.withValues(alpha: 0.1),
+                                  ),
+                                ),
+                                // Progress Circle
+                                Container(
+                                  width: 180,
+                                  height: 180,
+                                  child: CircularProgressIndicator(
+                                    value: _progressAnim.value * progress,
+                                    strokeWidth: 12,
+                                    backgroundColor: Colors.white.withValues(alpha: 0.2),
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                      AppColors.primary,
+                                    ),
+                                  ),
+                                ),
+                                // Center Content
+                                Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      steps.toString(),
+                                      style: const TextStyle(
+                                        fontFamily: AppTextStyles.fontFamily,
+                                        fontSize: 48,
+                                        fontWeight: FontWeight.w900,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    Text(
+                                      'STEPS',
+                                      style: TextStyle(
+                                        fontFamily: AppTextStyles.fontFamily,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w800,
+                                        color: Colors.white.withValues(alpha: 0.8),
+                                        letterSpacing: 2,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+                    // Stats Row
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        _activityHeroStat(
+                          '${(steps * 0.04).toStringAsFixed(1)}',
+                          'KCAL',
+                          Icons.local_fire_department_rounded,
+                        ),
+                        _activityHeroStat(
+                          '${(steps * 0.0008).toStringAsFixed(1)}',
+                          'KM',
+                          Icons.map_rounded,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    // ── Metric Cards ──
+    slivers.add(
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
+          child: FadeInUp(
+            delay: const Duration(milliseconds: 100),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _StepMetricCard(
+                    title: 'Calories',
+                    value: provider.caloriesBurned.toStringAsFixed(0),
+                    unit: 'kcal',
+                    icon: Icons.local_fire_department_rounded,
+                    gradientColors: const [
+                      Color(0xFFFF6B6B),
+                      Color(0xFFFF9A9A)
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: _StepMetricCard(
+                    title: 'Distance',
+                    value: provider.distanceWalkedKm.toStringAsFixed(2),
+                    unit: 'km',
+                    icon: Icons.map_rounded,
+                    gradientColors: const [
+                      Color(0xFF0EA5E9),
+                      Color(0xFF38BDF8)
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    // ── Error banner (web) ──
+    if (provider.error != null) {
+      slivers.add(
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: AppColors.error.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                    color: AppColors.error.withValues(alpha: 0.2)),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.info_outline,
+                      color: AppColors.error, size: 18),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      provider.error!,
+                      style: const TextStyle(
+                        fontFamily: AppTextStyles.fontFamily,
+                        color: AppColors.error,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    // ── Trends Chart ──
+    slivers.add(
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
+          child: FadeInUp(
+            delay: const Duration(milliseconds: 200),
+            child: Row(
+              children: [
+                Container(
+                  width: 4,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFFE50914), Color(0xFFFF6B6B)],
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                    ),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                const Text(
+                  'Last 7 Days',
+                  style: TextStyle(
+                    fontFamily: AppTextStyles.fontFamily,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    slivers.add(
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+          child: FadeInUp(
+            delay: const Duration(milliseconds: 300),
+            child: Container(
+              height: 220,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.divider, width: 1),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.1),
+                    blurRadius: 20,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: provider.history.isEmpty
+                  ? const Center(
+                      child: Text(
+                        'No historical data available yet.',
+                        style: TextStyle(
+                          fontFamily: AppTextStyles.fontFamily,
+                          color: AppColors.textHint,
+                        ),
+                      ),
+                    )
+                  : _buildChart(provider),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    return slivers;
   }
 
   Widget _buildChart(StepProvider provider) {
@@ -426,7 +418,7 @@ class _StepsScreenState extends State<StepsScreen>
             gradient: LinearGradient(
               colors: val >= history[i].goal
                   ? [const Color(0xFF10B981), const Color(0xFF34D399)]
-                  : [const Color(0xFF6C47FF), const Color(0xFF9B80FF)],
+                  : [const Color(0xFFE50914), const Color(0xFFB81D24)],
               begin: Alignment.bottomCenter,
               end: Alignment.topCenter,
             ),
@@ -474,6 +466,35 @@ class _StepsScreenState extends State<StepsScreen>
       ),
     );
   }
+
+  Widget _activityHeroStat(String value, String label, IconData icon) {
+    return Column(
+      children: [
+        Icon(icon, color: Colors.white.withValues(alpha: 0.9), size: 24),
+        const SizedBox(height: 8),
+        Text(
+          value,
+          style: const TextStyle(
+            fontFamily: AppTextStyles.fontFamily,
+            color: Colors.white,
+            fontSize: 22,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        Text(
+          label,
+          style: TextStyle(
+            fontFamily: AppTextStyles.fontFamily,
+            color: Colors.white.withValues(alpha: 0.7),
+            fontSize: 10,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1,
+          ),
+          textAlign: TextAlign.center,
+        ),
+      ],
+    );
+  }
 }
 
 class _StepMetricCard extends StatelessWidget {
@@ -496,7 +517,7 @@ class _StepMetricCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.divider, width: 1),
         boxShadow: [
@@ -536,29 +557,33 @@ class _StepMetricCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                value,
-                style: TextStyle(
-                  fontFamily: AppTextStyles.fontFamily,
-                  fontSize: 28,
-                  fontWeight: FontWeight.w900,
-                  color: gradientColors[0],
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontFamily: AppTextStyles.fontFamily,
+                    fontSize: 28,
+                    fontWeight: FontWeight.w900,
+                    color: gradientColors[0],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 4),
-              Text(
-                unit,
-                style: const TextStyle(
-                  fontFamily: AppTextStyles.fontFamily,
-                  fontSize: 12,
-                  color: AppColors.textHint,
+                const SizedBox(width: 4),
+                Text(
+                  unit,
+                  style: const TextStyle(
+                    fontFamily: AppTextStyles.fontFamily,
+                    fontSize: 12,
+                    color: AppColors.textHint,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

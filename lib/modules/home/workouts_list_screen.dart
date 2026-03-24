@@ -9,6 +9,7 @@ import '../../models/workout_model.dart';
 
 import '../../utils/responsive_helper.dart';
 import '../../models/exercise_model.dart';
+import 'package:animate_do/animate_do.dart';
 
 class WorkoutsListScreen extends StatefulWidget {
   const WorkoutsListScreen({super.key});
@@ -52,9 +53,14 @@ class _WorkoutsListScreenState extends State<WorkoutsListScreen> {
                         padding: const EdgeInsets.only(
                             left: 32, right: 32, top: 70, bottom: 40),
                         decoration: BoxDecoration(
+                          image: const DecorationImage(
+                            image: AssetImage('assets/images/hero_bg.png'),
+                            fit: BoxFit.cover,
+                            colorFilter: ColorFilter.mode(Colors.black54, BlendMode.darken),
+                          ),
                           gradient: const LinearGradient(
-                            colors: [Color(0xFF4A00E0), Color(0xFF8E2DE2), Color(0xFFFF6B6B)],
-                            stops: [0.0, 0.7, 1.0],
+                            colors: [Color(0xAAE50914), Color(0xAA8A0000), Color(0xAA1A1A1A)],
+                            stops: [0.0, 0.5, 1.0],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                           ),
@@ -64,7 +70,7 @@ class _WorkoutsListScreenState extends State<WorkoutsListScreen> {
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF8E2DE2).withAlpha(100),
+                              color: const Color(0xFFE50914).withOpacity((100/255.0)),
                               blurRadius: 32,
                               offset: const Offset(0, 16),
                             ),
@@ -82,10 +88,10 @@ class _WorkoutsListScreenState extends State<WorkoutsListScreen> {
                                 height: 200,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: Colors.white.withAlpha(20),
+                                  color: Colors.white.withOpacity((20/255.0)),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: Colors.white.withAlpha(10),
+                                      color: Colors.white.withOpacity((10/255.0)),
                                       blurRadius: 40,
                                       spreadRadius: 20,
                                     ),
@@ -102,7 +108,7 @@ class _WorkoutsListScreenState extends State<WorkoutsListScreen> {
                                 height: 80,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: Colors.white.withAlpha(15),
+                                  color: Colors.white.withOpacity((15/255.0)),
                                 ),
                               ),
                             ),
@@ -115,14 +121,14 @@ class _WorkoutsListScreenState extends State<WorkoutsListScreen> {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 16, vertical: 8),
                                     decoration: BoxDecoration(
-                                      color: Colors.white.withAlpha(40),
+                                      color: Colors.white.withOpacity((40/255.0)),
                                       borderRadius: BorderRadius.circular(100),
                                       border: Border.all(
-                                          color: Colors.white.withAlpha(60),
+                                          color: Colors.white.withOpacity((60/255.0)),
                                           width: 1),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Colors.black.withAlpha(10),
+                                          color: Colors.black.withOpacity((10/255.0)),
                                           blurRadius: 10,
                                           offset: const Offset(0, 4),
                                         ),
@@ -153,7 +159,7 @@ class _WorkoutsListScreenState extends State<WorkoutsListScreen> {
                                   '$greeting,',
                                   style: TextStyle(
                                     fontFamily: AppTextStyles.fontFamily,
-                                    color: Colors.white.withAlpha(200),
+                                    color: Colors.white.withOpacity((200/255.0)),
                                     fontSize: 18,
                                     fontWeight: FontWeight.w600,
                                     letterSpacing: 0.5,
@@ -175,7 +181,7 @@ class _WorkoutsListScreenState extends State<WorkoutsListScreen> {
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 16, vertical: 10),
                                   decoration: BoxDecoration(
-                                    color: Colors.black.withAlpha(50),
+                                    color: Colors.black.withOpacity((50/255.0)),
                                     borderRadius: BorderRadius.circular(16),
                                   ),
                                   child: Row(
@@ -187,7 +193,7 @@ class _WorkoutsListScreenState extends State<WorkoutsListScreen> {
                                         'Ready to crush today\'s workout?',
                                         style: TextStyle(
                                           fontFamily: AppTextStyles.fontFamily,
-                                          color: Colors.white.withAlpha(230),
+                                          color: Colors.white.withOpacity((230/255.0)),
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600,
                                         ),
@@ -213,7 +219,7 @@ class _WorkoutsListScreenState extends State<WorkoutsListScreen> {
                               height: 22,
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
-                                  colors: [Color(0xFF6C47FF), Color(0xFFFF6B6B)],
+                                  colors: [Color(0xFFE50914), Color(0xFFB81D24)],
                                   begin: Alignment.topCenter,
                                   end: Alignment.bottomCenter,
                                 ),
@@ -261,14 +267,17 @@ class _WorkoutsListScreenState extends State<WorkoutsListScreen> {
                         delegate: SliverChildBuilderDelegate(
                           (context, index) {
                             final workout = workoutProvider.workouts[index];
-                            return WorkoutCard(
-                              workout: workout,
-                              isCompleted: false,
-                              onTap: () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                      WorkoutDetailScreen(workout: workout),
+                            return FadeInUp(
+                              delay: Duration(milliseconds: 100 * index),
+                              child: WorkoutCard(
+                                workout: workout,
+                                isCompleted: false,
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        WorkoutDetailScreen(workout: workout),
+                                  ),
                                 ),
                               ),
                             );
@@ -362,14 +371,18 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
                   background: Stack(
                     fit: StackFit.expand,
                     children: [
+                      Image.asset(
+                        widget.workout.effectiveImageUrl,
+                        fit: BoxFit.cover,
+                      ),
                       Container(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topRight,
                             end: Alignment.bottomLeft,
                             colors: [
-                              widget.workout.level.color,
-                              AppColors.background,
+                              widget.workout.level.color.withOpacity(0.3),
+                              AppColors.background.withOpacity(0.9),
                             ],
                           ),
                         ),
@@ -464,9 +477,12 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildPremiumQuickStats(),
+        FadeInUp(child: _buildPremiumQuickStats()),
         const SizedBox(height: AppSpacing.xxl),
-        _buildExerciseSectionTitle(),
+        FadeInUp(
+          delay: const Duration(milliseconds: 100),
+          child: _buildExerciseSectionTitle(),
+        ),
         const SizedBox(height: AppSpacing.md),
         _buildExerciseList(),
       ],
@@ -479,7 +495,7 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
       children: [
         Expanded(
           flex: 2,
-          child: _buildPremiumQuickStats(),
+          child: FadeInUp(child: _buildPremiumQuickStats()),
         ),
         const SizedBox(width: AppSpacing.xxl),
         Expanded(
@@ -487,7 +503,10 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildExerciseSectionTitle(),
+              FadeInUp(
+                delay: const Duration(milliseconds: 100),
+                child: _buildExerciseSectionTitle(),
+              ),
               const SizedBox(height: AppSpacing.md),
               _buildExerciseList(),
             ],
@@ -555,7 +574,10 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
       shrinkWrap: true,
       itemCount: widget.workout.exercises.length,
       itemBuilder: (context, index) {
-        return _exerciseCard(index + 1, widget.workout.exercises[index]);
+        return FadeInUp(
+          delay: Duration(milliseconds: 200 + (index * 100)),
+          child: _exerciseCard(index + 1, widget.workout.exercises[index]),
+        );
       },
     );
   }

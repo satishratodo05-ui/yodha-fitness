@@ -7,6 +7,7 @@ import '../../providers/nutrition_provider.dart';
 import '../../widgets/level_card.dart';
 import '../../utils/constants.dart';
 import '../authentication/login_screen.dart';
+import 'package:animate_do/animate_do.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -33,127 +34,187 @@ class SettingsScreen extends StatelessWidget {
           // ── Profile Hero ──
           SliverToBoxAdapter(
             child: Container(
-              padding: const EdgeInsets.only(
-                  left: 28, right: 28, top: 60, bottom: 40),
+              height: 480,
               decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFF6C47FF), Color(0xFF9B59D9)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                color: Colors.black,
                 borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(36),
-                  bottomRight: Radius.circular(36),
+                  bottomLeft: Radius.circular(40),
+                  bottomRight: Radius.circular(40),
                 ),
               ),
               child: Stack(
                 children: [
-                  Positioned(
-                    right: -30,
-                    top: -20,
-                    child: Container(
-                      width: 160,
-                      height: 160,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: 0.07),
+                   // Background Image with dark overlay
+                  Positioned.fill(
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.only(
+                        bottomLeft: Radius.circular(40),
+                        bottomRight: Radius.circular(40),
+                      ),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          Image.asset(
+                            'assets/images/hero_bg.png',
+                            fit: BoxFit.cover,
+                          ),
+                          Container(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  Colors.black.withOpacity(0.6),
+                                  AppColors.primary.withOpacity(0.8),
+                                  Colors.black.withOpacity(0.9),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      // Avatar
-                      Container(
-                        width: 90,
-                        height: 90,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.15),
-                              blurRadius: 20,
-                              offset: const Offset(0, 8),
-                            ),
-                          ],
-                        ),
-                        child: Center(
-                          child: Text(
-                            initials,
-                            style: const TextStyle(
-                              fontFamily: AppTextStyles.fontFamily,
-                              fontSize: 32,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        user.name,
-                        style: const TextStyle(
-                          fontFamily: AppTextStyles.fontFamily,
-                          color: Colors.white,
-                          fontSize: 24,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        user.mobile,
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.fontFamily,
-                          color: Colors.white.withValues(alpha: 0.7),
-                          fontSize: 14,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(100),
-                          border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.3)),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
+                  
+                  // Content
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(28, 60, 28, 40),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Icon(Icons.military_tech_rounded,
-                                color: Colors.white, size: 14),
-                            const SizedBox(width: 6),
-                            Text(
-                              '${user.level.name} Level',
-                              style: const TextStyle(
-                                fontFamily: AppTextStyles.fontFamily,
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
+                            FadeInDown(
+                              child: Text(
+                                'PROFILE',
+                                style: AppTextStyles.headline1.copyWith(
+                                  color: Colors.white,
+                                  fontSize: 28,
+                                  letterSpacing: -1,
+                                ),
+                              ),
+                            ),
+                            FadeInDown(
+                              delay: const Duration(milliseconds: 100),
+                              child: Container(
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(color: Colors.white.withOpacity(0.2)),
+                                ),
+                                child: const Icon(Icons.edit_rounded, color: Colors.white, size: 22),
                               ),
                             ),
                           ],
                         ),
-                      ),
-
-                      const SizedBox(height: 28),
-
-                      // Stats Row in hero
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          _profileStat('${user.weight.toStringAsFixed(1)} kg', 'Weight'),
-                          _vDivider(),
-                          _profileStat('${user.height.toStringAsFixed(0)} cm', 'Height'),
-                          _vDivider(),
-                          _profileStat(user.bmi.toStringAsFixed(1), 'BMI'),
-                          _vDivider(),
-                          _profileStat('${user.age}', 'Age'),
-                        ],
-                      ),
-                    ],
+                        const Spacer(),
+                        // Avatar
+                        FadeInDown(
+                          delay: const Duration(milliseconds: 200),
+                          child: Container(
+                            width: 110,
+                            height: 110,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.white,
+                              border: Border.all(color: AppColors.primary, width: 4),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.primary.withOpacity(0.4),
+                                  blurRadius: 20,
+                                  offset: const Offset(0, 10),
+                                ),
+                              ],
+                            ),
+                            child: Center(
+                              child: Text(
+                                initials,
+                                style: const TextStyle(
+                                  fontFamily: AppTextStyles.fontFamily,
+                                  fontSize: 40,
+                                  fontWeight: FontWeight.w900,
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        FadeInUp(
+                          delay: const Duration(milliseconds: 300),
+                          child: Text(
+                            user.name.toUpperCase(),
+                            style: const TextStyle(
+                              fontFamily: AppTextStyles.fontFamily,
+                              color: Colors.white,
+                              fontSize: 26,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        FadeInUp(
+                          delay: const Duration(milliseconds: 400),
+                          child: Text(
+                            user.mobile,
+                            style: TextStyle(
+                              fontFamily: AppTextStyles.fontFamily,
+                              color: Colors.white.withOpacity(0.7),
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        FadeInUp(
+                          delay: const Duration(milliseconds: 500),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.15),
+                              borderRadius: BorderRadius.circular(100),
+                              border: Border.all(color: Colors.white.withOpacity(0.25)),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.bolt_rounded, color: Colors.white, size: 16),
+                                const SizedBox(width: 6),
+                                Text(
+                                  '${user.level.name.toUpperCase()} LEVEL',
+                                  style: const TextStyle(
+                                    fontFamily: AppTextStyles.fontFamily,
+                                    color: Colors.white,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w900,
+                                    letterSpacing: 1.5,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const Spacer(),
+                        // Stats Row
+                        FadeInUp(
+                          delay: const Duration(milliseconds: 600),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              _profileHeroStat('${user.weight.toStringAsFixed(1)}', 'KG'),
+                              _vProfileDivider(),
+                              _profileHeroStat('${user.height.toStringAsFixed(0)}', 'CM'),
+                              _vProfileDivider(),
+                              _profileHeroStat(user.bmi.toStringAsFixed(1), 'BMI'),
+                              _vProfileDivider(),
+                              _profileHeroStat('${user.age}', 'AGE'),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -164,7 +225,7 @@ class SettingsScreen extends StatelessWidget {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 28, 24, 14),
-              child: _sectionLabel('Fitness Level'),
+              child: FadeInUp(child: _sectionLabel('Fitness Level')),
             ),
           ),
           SliverPadding(
@@ -175,39 +236,42 @@ class SettingsScreen extends StatelessWidget {
                   final level = FitnessLevel.values[index];
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 10),
-                    child: LevelCard(
-                      level: level,
-                      isSelected: user.level == level,
-                      onTap: () async {
-                        if (user.level != level) {
-                          final confirmed = await _showConfirmDialog(
-                            context,
-                            'Change Fitness Level?',
-                            'This will update your workout and nutrition plans.',
-                          );
-                          if (confirmed && context.mounted) {
-                            await userProvider.updateLevel(level);
-                            final workoutProvider =
-                                context.read<WorkoutProvider>();
-                            final nutritionProvider =
-                                context.read<NutritionProvider>();
-                            await workoutProvider.refreshWorkouts(level);
-                            await nutritionProvider.refreshNutrition(level);
-                            if (context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content:
-                                      Text('Level updated to ${level.name}!'),
-                                  backgroundColor: AppColors.success,
-                                  behavior: SnackBarBehavior.floating,
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12)),
-                                ),
-                              );
+                    child: FadeInUp(
+                      delay: Duration(milliseconds: 100 * index),
+                      child: LevelCard(
+                        level: level,
+                        isSelected: user.level == level,
+                        onTap: () async {
+                          if (user.level != level) {
+                            final confirmed = await _showConfirmDialog(
+                              context,
+                              'Change Fitness Level?',
+                              'This will update your workout and nutrition plans.',
+                            );
+                            if (confirmed && context.mounted) {
+                              await userProvider.updateLevel(level);
+                              final workoutProvider =
+                                  context.read<WorkoutProvider>();
+                              final nutritionProvider =
+                                  context.read<NutritionProvider>();
+                              await workoutProvider.refreshWorkouts(level);
+                              await nutritionProvider.refreshNutrition(level);
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content:
+                                        Text('Level updated to ${level.name}!'),
+                                    backgroundColor: AppColors.success,
+                                    behavior: SnackBarBehavior.floating,
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12)),
+                                  ),
+                                );
+                              }
                             }
                           }
-                        }
-                      },
+                        },
+                      ),
                     ),
                   );
                 },
@@ -220,19 +284,25 @@ class SettingsScreen extends StatelessWidget {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 14),
-              child: _sectionLabel('About'),
+              child: FadeInUp(
+                delay: const Duration(milliseconds: 200),
+                child: _sectionLabel('About'),
+              ),
             ),
           ),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: _infoCard([
-                _infoRow(Icons.info_outline_rounded, 'Version', '1.0.0'),
-                _divider(),
-                _infoRow(Icons.build_outlined, 'Build', 'Production'),
-                _divider(),
-                _infoRow(Icons.bolt_rounded, 'Powered By', 'Yodha Engine'),
-              ]),
+              child: FadeInUp(
+                delay: const Duration(milliseconds: 300),
+                child: _infoCard([
+                  _infoRow(Icons.info_outline_rounded, 'Version', '1.0.0'),
+                  _divider(),
+                  _infoRow(Icons.build_outlined, 'Build', 'Production'),
+                  _divider(),
+                  _infoRow(Icons.bolt_rounded, 'Powered By', 'Yodha Engine'),
+                ]),
+              ),
             ),
           ),
 
@@ -264,12 +334,12 @@ class SettingsScreen extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 18),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFFFF4757), Color(0xFFFF6B81)],
+                      colors: [Color(0xFFE50914), Color(0xFFB81D24)],
                     ),
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFFFF4757).withValues(alpha: 0.3),
+                        color: const Color(0xFFE50914).withOpacity(0.3),
                         blurRadius: 16,
                         offset: const Offset(0, 6),
                       ),
@@ -300,7 +370,7 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _profileStat(String value, String label) {
+  Widget _profileHeroStat(String value, String label) {
     return Column(
       children: [
         Text(
@@ -308,7 +378,7 @@ class SettingsScreen extends StatelessWidget {
           style: const TextStyle(
             fontFamily: AppTextStyles.fontFamily,
             color: Colors.white,
-            fontSize: 18,
+            fontSize: 22,
             fontWeight: FontWeight.w900,
           ),
         ),
@@ -316,20 +386,31 @@ class SettingsScreen extends StatelessWidget {
           label,
           style: TextStyle(
             fontFamily: AppTextStyles.fontFamily,
-            color: Colors.white.withValues(alpha: 0.7),
-            fontSize: 11,
-            fontWeight: FontWeight.w500,
+            color: Colors.white.withOpacity(0.7),
+            fontSize: 10,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1,
           ),
         ),
       ],
     );
   }
 
-  Widget _vDivider() {
+  Widget _vProfileDivider() {
     return Container(
-      width: 1,
+      width: 1.5,
       height: 32,
-      color: Colors.white.withValues(alpha: 0.2),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withOpacity(0.0),
+            Colors.white.withOpacity(0.3),
+            Colors.white.withOpacity(0.0),
+          ],
+        ),
+      ),
     );
   }
 
@@ -341,7 +422,7 @@ class SettingsScreen extends StatelessWidget {
           height: 20,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF6C47FF), Color(0xFFFF6B6B)],
+              colors: [Color(0xFFE50914), Color(0xFFFF6B6B)],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
             ),
@@ -366,12 +447,12 @@ class SettingsScreen extends StatelessWidget {
   Widget _infoCard(List<Widget> children) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.divider),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF6C47FF).withValues(alpha: 0.05),
+            color: const Color(0xFFE50914).withOpacity(0.05),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),

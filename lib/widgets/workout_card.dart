@@ -18,19 +18,19 @@ class WorkoutCard extends StatelessWidget {
   List<Color> get _gradientColors {
     switch (workout.muscleGroup) {
       case MuscleGroup.chest:
-        return [const Color(0xFF6C47FF), const Color(0xFF9B80FF)];
+        return [const Color(0xFFE50914), const Color(0xFFB81D24)];
       case MuscleGroup.back:
-        return [const Color(0xFF0EA5E9), const Color(0xFF38BDF8)];
+        return [const Color(0xFF8A0000), const Color(0xFF5C0000)];
       case MuscleGroup.legs:
-        return [const Color(0xFF10B981), const Color(0xFF34D399)];
+        return [const Color(0xFFFF4B4B), const Color(0xFFE50914)];
       case MuscleGroup.arms:
-        return [const Color(0xFFFF6B6B), const Color(0xFFFF9A9A)];
+        return [const Color(0xFFB81D24), const Color(0xFF8A0000)];
       case MuscleGroup.shoulders:
-        return [const Color(0xFFFFB830), const Color(0xFFFFCF73)];
+        return [const Color(0xFFE50914), const Color(0xFFFF6666)];
       case MuscleGroup.core:
-        return [const Color(0xFF8B5CF6), const Color(0xFFA78BFA)];
+        return [const Color(0xFF5C0000), const Color(0xFFE50914)];
       case MuscleGroup.fullBody:
-        return [const Color(0xFF6C47FF), const Color(0xFFFF6B6B)];
+        return [const Color(0xFFFF4B4B), const Color(0xFFB81D24)];
     }
   }
 
@@ -42,16 +42,16 @@ class WorkoutCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.cardBackground,
           borderRadius: BorderRadius.circular(28),
           boxShadow: [
             BoxShadow(
-              color: colors[0].withAlpha(30),
+              color: colors[0].withOpacity((30/255.0)),
               blurRadius: 30,
               offset: const Offset(0, 15),
             ),
             BoxShadow(
-              color: Colors.black.withAlpha(10),
+              color: Colors.black.withOpacity((50/255.0)),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -61,6 +61,15 @@ class WorkoutCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(28),
           child: Stack(
             children: [
+              // Background Image
+              Positioned.fill(
+                child: Image.asset(
+                  workout.effectiveImageUrl,
+                  fit: BoxFit.cover,
+                  color: Colors.black.withOpacity(0.6),
+                  colorBlendMode: BlendMode.darken,
+                ),
+              ),
               // Decorative gradient accent on the left
               Positioned(
                 left: 0,
@@ -96,7 +105,7 @@ class WorkoutCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: colors[0].withAlpha(80),
+                            color: colors[0].withOpacity((80/255.0)),
                             blurRadius: 12,
                             offset: const Offset(0, 4),
                           ),
@@ -161,7 +170,7 @@ class WorkoutCard extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: AppColors.success.withAlpha(30),
+                          color: AppColors.success.withOpacity((30/255.0)),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(Icons.check_rounded,
@@ -171,7 +180,7 @@ class WorkoutCard extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: colors[0].withAlpha(20),
+                          color: colors[0].withOpacity((20/255.0)),
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Icon(Icons.arrow_forward_ios_rounded,
@@ -209,7 +218,7 @@ class WorkoutCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
+        color: color.withOpacity(0.1),
         borderRadius: BorderRadius.circular(100),
       ),
       child: Text(

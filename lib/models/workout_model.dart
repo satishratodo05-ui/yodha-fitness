@@ -109,6 +109,23 @@ class WorkoutModel {
     return (duration * intensityFactor).round();
   }
 
+  // Get effective image URL based on muscle group if none provided
+  String get effectiveImageUrl {
+    if (imageUrl != null && imageUrl!.isNotEmpty) return imageUrl!;
+    switch (muscleGroup) {
+      case MuscleGroup.chest:
+      case MuscleGroup.arms:
+      case MuscleGroup.shoulders:
+        return 'assets/images/workout_arms.jpg';
+      case MuscleGroup.back:
+      case MuscleGroup.core:
+        return 'assets/images/workout_back.jpg';
+      case MuscleGroup.legs:
+      case MuscleGroup.fullBody:
+        return 'assets/images/workout_legs.jpg';
+    }
+  }
+
   @override
   String toString() {
     return 'WorkoutModel(name: $name, duration: $duration min, exercises: $totalExercises)';

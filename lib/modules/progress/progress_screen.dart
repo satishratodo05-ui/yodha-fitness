@@ -6,6 +6,7 @@ import '../../widgets/custom_textfield.dart';
 import '../../widgets/progress_chart.dart';
 import '../../utils/constants.dart';
 import '../../utils/validators.dart';
+import 'package:animate_do/animate_do.dart';
 
 class ProgressScreen extends StatefulWidget {
   const ProgressScreen({super.key});
@@ -26,6 +27,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
   @override
   Widget build(BuildContext context) {
     final progressProvider = context.watch<ProgressProvider>();
+    final userProvider = context.watch<UserProvider>();
     final score = progressProvider.calculateFitnessScore();
 
     return Scaffold(
@@ -35,100 +37,168 @@ class _ProgressScreenState extends State<ProgressScreen> {
           // ── Hero Header ──
           SliverToBoxAdapter(
             child: Container(
-              padding: const EdgeInsets.only(left: 28, right: 28, top: 60, bottom: 36),
               decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFF10B981), Color(0xFF059669)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                color: Colors.black,
                 borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(36),
-                  bottomRight: Radius.circular(36),
+                  bottomLeft: Radius.circular(40),
+                  bottomRight: Radius.circular(40),
                 ),
               ),
               child: Stack(
                 children: [
-                  Positioned(
-                    right: -30,
-                    top: -20,
-                    child: Container(
-                      width: 160,
-                      height: 160,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: 0.07),
+                   // Background Image with dark overlay
+                  Positioned.fill(
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.only(
+                        bottomLeft: Radius.circular(40),
+                        bottomRight: Radius.circular(40),
+                      ),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          Image.asset(
+                            'assets/images/hero_bg.png',
+                            fit: BoxFit.cover,
+                          ),
+                          Container(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  Colors.black.withValues(alpha: 0.6),
+                                  AppColors.primary.withValues(alpha: 0.8),
+                                  Colors.black.withValues(alpha: 0.9),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Text(
-                            'My Progress',
-                            style: TextStyle(
-                              fontFamily: AppTextStyles.fontFamily,
-                              color: Colors.white,
-                              fontSize: 28,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: -0.5,
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () => _showLogProgressDialog(context),
-                            child: Container(
-                              padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.2),
-                                borderRadius: BorderRadius.circular(16),
+                  
+                  // Content
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(28, 60, 28, 36),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            FadeInDown(
+                              child: Text(
+                                'MY PROGRESS',
+                                style: AppTextStyles.headline1.copyWith(
+                                  color: Colors.white,
+                                  fontSize: 28,
+                                  letterSpacing: -1,
+                                ),
                               ),
-                              child: const Icon(Icons.add_rounded, color: Colors.white, size: 22),
                             ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        'Track your fitness journey',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.fontFamily,
-                          color: Colors.white.withValues(alpha: 0.75),
-                          fontSize: 14,
+                            FadeInDown(
+                              delay: const Duration(milliseconds: 100),
+                              child: GestureDetector(
+                                onTap: () => _showLogProgressDialog(context),
+                                child: Container(
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withOpacity(0.1),
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(color: Colors.white.withOpacity(0.2)),
+                                  ),
+                                  child: const Icon(Icons.add_rounded, color: Colors.white, size: 22),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                      const SizedBox(height: 28),
-                      // Score Row
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _heroStat(
-                              score.toStringAsFixed(0),
-                              'Fitness Score',
-                              Icons.auto_graph_rounded,
+                        const SizedBox(height: 6),
+                        FadeInDown(
+                          delay: const Duration(milliseconds: 200),
+                          child: Text(
+                            'Track your fitness journey',
+                            style: AppTextStyles.body.copyWith(
+                              color: Colors.white.withOpacity(0.7),
                             ),
                           ),
-                          Container(width: 1, height: 60, color: Colors.white.withValues(alpha: 0.2)),
-                          Expanded(
-                            child: _heroStat(
-                              '${progressProvider.todaysProgress?.steps ?? 0}',
-                              'Today\'s Steps',
-                              Icons.directions_walk_rounded,
+                        ),
+                        const SizedBox(height: 24),
+                        // Score Circle or large stat
+                        Center(
+                          child: FadeIn(
+                            delay: const Duration(milliseconds: 300),
+                            child: Container(
+                              padding: const EdgeInsets.all(40),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(color: Colors.white.withOpacity(0.1), width: 8),
+                                gradient: LinearGradient(
+                                  colors: [AppColors.primary.withOpacity(0.3), Colors.transparent],
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                ),
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    score.toStringAsFixed(0),
+                                    style: const TextStyle(
+                                      fontFamily: AppTextStyles.fontFamily,
+                                      color: Colors.white,
+                                      fontSize: 64,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                  Text(
+                                    'FITNESS SCORE',
+                                    style: AppTextStyles.caption.copyWith(
+                                      color: Colors.white.withOpacity(0.8),
+                                      letterSpacing: 2,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                          Container(width: 1, height: 60, color: Colors.white.withValues(alpha: 0.2)),
-                          Expanded(
-                            child: _heroStat(
-                              '${progressProvider.todaysProgress?.caloriesBurned ?? 0}',
-                              'Kcal Burned',
-                              Icons.local_fire_department_rounded,
-                            ),
+                        ),
+                        const SizedBox(height: 32),
+                        // Bottom Stats
+                        FadeInUp(
+                          delay: const Duration(milliseconds: 400),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: _heroStat(
+                                  '${progressProvider.todaysProgress?.steps ?? 0}',
+                                  'STEPS',
+                                  Icons.directions_walk_rounded,
+                                ),
+                              ),
+                              _vHeroDivider(),
+                              Expanded(
+                                child: _heroStat(
+                                  '${progressProvider.todaysProgress?.caloriesBurned ?? 0}',
+                                  'KCAL',
+                                  Icons.local_fire_department_rounded,
+                                ),
+                              ),
+                              _vHeroDivider(),
+                              Expanded(
+                                child: _heroStat(
+                                  '${progressProvider.todaysProgress?.weight ?? userProvider.user?.weight ?? 0}kg',
+                                  'WEIGHT',
+                                  Icons.monitor_weight_rounded,
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                    ],
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -139,35 +209,38 @@ class _ProgressScreenState extends State<ProgressScreen> {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
-              child: _sectionLabel('Today\'s Metrics'),
+              child: FadeInUp(child: _sectionLabel('Today\'s Metrics')),
             ),
           ),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: _MetricCard(
-                      label: 'Steps',
-                      value: '${progressProvider.todaysProgress?.steps ?? 0}',
-                      icon: Icons.directions_walk_rounded,
-                      color: const Color(0xFF6C47FF),
-                      gradient: const [Color(0xFF6C47FF), Color(0xFF9B80FF)],
+              child: FadeInUp(
+                delay: const Duration(milliseconds: 100),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _MetricCard(
+                        label: 'Steps',
+                        value: '${progressProvider.todaysProgress?.steps ?? 0}',
+                        icon: Icons.directions_walk_rounded,
+                        color: const Color(0xFFE50914),
+                        gradient: const [Color(0xFFE50914), Color(0xFFFF4D4D)],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: _MetricCard(
-                      label: 'Calories',
-                      value: '${progressProvider.todaysProgress?.caloriesBurned ?? 0}',
-                      unit: 'kcal',
-                      icon: Icons.local_fire_department_rounded,
-                      color: const Color(0xFFFF6B6B),
-                      gradient: const [Color(0xFFFF6B6B), Color(0xFFFF9A9A)],
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: _MetricCard(
+                        label: 'Calories',
+                        value: '${progressProvider.todaysProgress?.caloriesBurned ?? 0}',
+                        unit: 'kcal',
+                        icon: Icons.local_fire_department_rounded,
+                        color: const Color(0xFFFF6B6B),
+                        gradient: const [Color(0xFFFF6B6B), Color(0xFFFF9A9A)],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -176,47 +249,58 @@ class _ProgressScreenState extends State<ProgressScreen> {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-              child: _sectionLabel('Hydration'),
+              child: FadeInUp(
+                delay: const Duration(milliseconds: 200),
+                child: _sectionLabel('Hydration'),
+              ),
             ),
           ),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-              child: _buildWaterTrackerSection(context, progressProvider),
+              child: FadeInUp(
+                delay: const Duration(milliseconds: 300),
+                child: _buildWaterTrackerSection(context, progressProvider),
+              ),
             ),
           ),
 
-          // ── Progress Chart ──
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-              child: _sectionLabel('Weekly Trends'),
+              child: FadeInUp(
+                delay: const Duration(milliseconds: 400),
+                child: _sectionLabel('Weekly Trends'),
+              ),
             ),
           ),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-              child: Container(
-                height: 240,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: AppColors.divider, width: 1),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF6C47FF).withValues(alpha: 0.06),
-                      blurRadius: 20,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
-                ),
-                child: ProgressChart(
-                  data: progressProvider.getWeightHistory(days: 7),
-                  dataKey: 'weight',
-                  title: 'Weight History',
-                  color: AppColors.primary,
-                  unit: 'kg',
+              child: FadeInUp(
+                delay: const Duration(milliseconds: 500),
+                child: Container(
+                  height: 240,
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: AppColors.divider, width: 1),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFFE50914).withOpacity(0.06),
+                        blurRadius: 20,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: ProgressChart(
+                    data: progressProvider.getWeightHistory(days: 7),
+                    dataKey: 'weight',
+                    title: 'Weight History',
+                    color: AppColors.primary,
+                    unit: 'kg',
+                  ),
                 ),
               ),
             ),
@@ -229,14 +313,14 @@ class _ProgressScreenState extends State<ProgressScreen> {
   Widget _heroStat(String value, String label, IconData icon) {
     return Column(
       children: [
-        Icon(icon, color: Colors.white.withValues(alpha: 0.8), size: 20),
-        const SizedBox(height: 6),
+        Icon(icon, color: Colors.white.withOpacity(0.9), size: 24),
+        const SizedBox(height: 8),
         Text(
           value,
           style: const TextStyle(
             fontFamily: AppTextStyles.fontFamily,
             color: Colors.white,
-            fontSize: 26,
+            fontSize: 22,
             fontWeight: FontWeight.w900,
           ),
         ),
@@ -244,13 +328,33 @@ class _ProgressScreenState extends State<ProgressScreen> {
           label,
           style: TextStyle(
             fontFamily: AppTextStyles.fontFamily,
-            color: Colors.white.withValues(alpha: 0.7),
-            fontSize: 11,
-            fontWeight: FontWeight.w500,
+            color: Colors.white.withOpacity(0.7),
+            fontSize: 10,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1,
           ),
           textAlign: TextAlign.center,
         ),
       ],
+    );
+  }
+
+  Widget _vHeroDivider() {
+    return Container(
+      width: 1.5,
+      height: 48,
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withOpacity(0.0),
+            Colors.white.withOpacity(0.3),
+            Colors.white.withOpacity(0.0),
+          ],
+        ),
+      ),
     );
   }
 
@@ -262,7 +366,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
           height: 20,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF6C47FF), Color(0xFFFF6B6B)],
+              colors: [Color(0xFFE50914), Color(0xFFFF6B6B)],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
             ),
@@ -292,12 +396,12 @@ class _ProgressScreenState extends State<ProgressScreen> {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppColors.divider, width: 1),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0EA5E9).withValues(alpha: 0.08),
+            color: const Color(0xFF0EA5E9).withOpacity(0.08),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -314,7 +418,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF0EA5E9).withValues(alpha: 0.1),
+                      color: const Color(0xFF0EA5E9).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(Icons.water_drop_rounded, color: Color(0xFF0EA5E9), size: 22),
@@ -376,7 +480,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                       child: LinearProgressIndicator(
                         value: progress,
                         minHeight: 10,
-                        backgroundColor: const Color(0xFF0EA5E9).withValues(alpha: 0.1),
+                        backgroundColor: const Color(0xFF0EA5E9).withOpacity(0.1),
                         valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF0EA5E9)),
                       ),
                     ),
@@ -405,7 +509,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF0EA5E9).withValues(alpha: 0.3),
+                        color: const Color(0xFF0EA5E9).withOpacity(0.3),
                         blurRadius: 12,
                         offset: const Offset(0, 4),
                       ),
@@ -576,12 +680,12 @@ class _MetricCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.divider, width: 1),
         boxShadow: [
           BoxShadow(
-            color: gradient[0].withValues(alpha: 0.1),
+            color: gradient[0].withOpacity(0.1),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -597,7 +701,7 @@ class _MetricCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: gradient[0].withValues(alpha: 0.3),
+                  color: gradient[0].withOpacity(0.3),
                   blurRadius: 8,
                   offset: const Offset(0, 3),
                 ),
@@ -616,31 +720,35 @@ class _MetricCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                value,
-                style: TextStyle(
-                  fontFamily: AppTextStyles.fontFamily,
-                  fontSize: 28,
-                  fontWeight: FontWeight.w900,
-                  color: color,
-                ),
-              ),
-              if (unit != null) ...[
-                const SizedBox(width: 4),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
                 Text(
-                  unit!,
-                  style: const TextStyle(
+                  value,
+                  style: TextStyle(
                     fontFamily: AppTextStyles.fontFamily,
-                    fontSize: 12,
-                    color: AppColors.textHint,
+                    fontSize: 28,
+                    fontWeight: FontWeight.w900,
+                    color: color,
                   ),
                 ),
+                if (unit != null) ...[
+                  const SizedBox(width: 4),
+                  Text(
+                    unit!,
+                    style: const TextStyle(
+                      fontFamily: AppTextStyles.fontFamily,
+                      fontSize: 12,
+                      color: AppColors.textHint,
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ],
       ),

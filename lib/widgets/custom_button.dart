@@ -21,16 +21,33 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return Container(
       width: width ?? double.infinity,
-      height: 50,
+      height: 56,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: isSecondary 
+            ? [AppColors.secondary, AppColors.secondary.withOpacity(0.8)]
+            : [AppColors.primary, Color(0xFF8A0000)],
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+        ),
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        boxShadow: [
+          BoxShadow(
+            color: (isSecondary ? AppColors.secondary : AppColors.primary).withOpacity(0.3),
+            blurRadius: 12,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: isSecondary ? AppColors.secondary : AppColors.primary,
+          backgroundColor: Colors.transparent,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: AppColors.textSecondary.withOpacity(0.3),
-          elevation: isLoading ? 0 : 2,
+          shadowColor: Colors.transparent,
+          disabledBackgroundColor: Colors.transparent,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadius.md),
           ),
@@ -52,8 +69,11 @@ class CustomButton extends StatelessWidget {
                     const SizedBox(width: AppSpacing.sm),
                   ],
                   Text(
-                    text,
-                    style: AppTextStyles.button,
+                    text.toUpperCase(),
+                    style: AppTextStyles.button.copyWith(
+                      letterSpacing: 1.5,
+                      fontWeight: FontWeight.w900,
+                    ),
                   ),
                 ],
               ),
