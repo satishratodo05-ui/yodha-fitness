@@ -1,0 +1,245 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../providers/user_provider.dart';
+import '../../providers/workout_provider.dart';
+import '../../providers/nutrition_provider.dart';
+import '../../providers/progress_provider.dart';
+import '../../services/notification_service.dart';
+import '../../widgets/custom_button.dart';
+import '../../widgets/level_card.dart';
+import '../../utils/constants.dart';
+import '../home/home_screen.dart';
+
+class LevelSelectionScreen extends StatefulWidget {
+  final String name;
+  final String mobile;
+  final double weight;
+  final int age;
+  final double height;
+
+  const LevelSelectionScreen({
+    super.key,
+    required this.name,
+    required this.mobile,
+    required this.weight,
+    required this.age,
+    required this.height,
+  });
+
+  @override
+  State<LevelSelectionScreen> createState() => _LevelSelectionScreenState();
+}
+
+class _LevelSelectionScreenState extends State<LevelSelectionScreen> {
+  FitnessLevel? _selectedLevel;
+
+  Future<void> _handleContinue() async {
+    if (_selectedLevel == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please select a fitness level'),
+          backgroundColor: AppColors.warning,
+        ),
+      );
+      return;
+    }
+
+    final userProvider = context.read<UserProvider>();
+    final workoutProvider = context.read<WorkoutProvider>();
+    final nutritionProvider = context.read<NutritionProvider>();
+    final progressProvider = context.read<ProgressProvider>();
+
+    // Create user profile
+    final success = await userProvider.createProfile(
+      name: widget.name,
+      mobile: widget.mobile,
+      weight: widget.weight,
+      age: widget.age,
+      height: widget.height,
+      level: _selectedLevel!,
+    );
+
+    if (success && mounted) {
+      // Initialize providers with user level
+      await workoutProvider.initializeWorkouts(_selectedLevel!);
+      await nutritionProvider.initializeNutrition(_selectedLevel!);
+      await progressProvider.initializeProgress();
+
+      // Schedule notifications
+      await NotificationService().initialize();
+      await NotificationService().scheduleDefaultReminders();
+
+      // Navigate to home screen (remove all previous routes)
+      if (mounted) {
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const HomeScreen(),
+          ),
+          (route) => false,
+        );
+      }
+    } else if (mounted && userProvider.error != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(userProvider.error!),
+          backgroundColor: AppColors.error,
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: const Text('Choose Your Level'),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: AppSpacing.lg),
+                    
+                    // Icon
+                    Center(
+                      child: Container(
+                        padding: const EdgeInsets.all(AppSpacing.lg),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withOpacity(0.1),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.fitness_center,
+                          size: 60,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ),
+                    
+                    const SizedBox(height: AppSpacing.xl),
+                    
+                    // Title
+                    Text(
+                      'Select Your Fitness Level',
+                      style: AppTextStyles.headline1.copyWith(fontSize: 28),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      'Choose the level that best matches your current fitness',
+                      style: AppTextStyles.body.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                    
+                    const SizedBox(height: AppSpacing.xxl),
+                    
+                    // Level cards
+                    LevelCard(
+                      level: FitnessLevel.beginner,
+                      isSelected: _selectedLevel == FitnessLevel.beginner,
+                      onTap: () {
+                        setState(() {
+                          _selectedLevel = FitnessLevel.beginner;
+                        });
+                      },
+                    ),
+                    
+                    const SizedBox(height: AppSpacing.md),
+                    
+                    LevelCard(
+                      level: FitnessLevel.intermediate,
+                      isSelected: _selectedLevel == FitnessLevel.intermediate,
+                      onTap: () {
+                        setState(() {
+                          _selectedLevel = FitnessLevel.intermediate;
+                        });
+                      },
+                    ),
+                    
+                    const SizedBox(height: AppSpacing.md),
+                    
+                    LevelCard(
+                      level: FitnessLevel.advanced,
+                      isSelected: _selectedLevel == FitnessLevel.advanced,
+                      onTap: () {
+                        setState(() {
+                          _selectedLevel = FitnessLevel.advanced;
+                        });
+                      },
+                    ),
+                    
+                    const SizedBox(height: AppSpacing.xl),
+                  ],
+                ),
+              ),
+            ),
+            
+            // Bottom button
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, -5),
+                  ),
+                ],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Consumer<UserProvider>(
+                    builder: (context, userProvider, child) {
+                      return CustomButton(
+                        text: 'Start Your Journey',
+                        onPressed: _handleContinue,
+                        isLoading: userProvider.isLoading,
+                        icon: Icons.rocket_launch,
+                      );
+                    },
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _buildProgressDot(true),
+                      const SizedBox(width: AppSpacing.sm),
+                      _buildProgressDot(true),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  const Text(
+                    'Step 2 of 2',
+                    style: AppTextStyles.caption,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProgressDot(bool isActive) {
+    return Container(
+      width: isActive ? 24 : 8,
+      height: 8,
+      decoration: BoxDecoration(
+        color: isActive ? AppColors.primary : AppColors.divider,
+        borderRadius: BorderRadius.circular(4),
+      ),
+    );
+  }
+}

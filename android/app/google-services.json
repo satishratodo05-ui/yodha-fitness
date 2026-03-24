@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "274382955530",
+    "project_id": "gymsatishpesu",
+    "storage_bucket": "gymsatishpesu.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:274382955530:android:b46babae41944662b42bf3",
+        "android_client_info": {
+          "package_name": "com.satish.pesu05"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "274382955530-cj4d490v9eomd3o60qbd7ndch4u6fkss.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAnn_ANn0qpHtzl2kyy40NXo2tSomKHFCI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "274382955530-cj4d490v9eomd3o60qbd7ndch4u6fkss.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
